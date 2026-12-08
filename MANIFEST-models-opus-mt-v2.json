@@ -1,0 +1,65 @@
+{
+  "releaseTag": "models-opus-mt-v2",
+  "repository": "hanphanr1/subfloat-models",
+  "compatibleSubFloatVersions": "v0.1.x (native subfloat_ct2 ABI 2)",
+  "ctranslate2": "4.9.2",
+  "quantization": "int8",
+  "packs": {
+    "opus-mt-tc-big-en-vi": {
+      "pair": "en-vi",
+      "upstreamRepo": "Helsinki-NLP/opus-mt-tc-bible-big-deu_eng_fra_por_spa-aav",
+      "upstreamRevision": "aec137963e3ab577a43692b5f0ebbefa285898c3",
+      "upstreamUrl": "https://huggingface.co/Helsinki-NLP/opus-mt-tc-bible-big-deu_eng_fra_por_spa-aav/tree/aec137963e3ab577a43692b5f0ebbefa285898c3",
+      "licence": "Apache-2.0",
+      "licenceUrl": "https://spdx.org/licenses/Apache-2.0.html",
+      "targetLanguageToken": ">>vie<<",
+      "targetLanguageTokenId": 1398,
+      "vocabulary": "unpruned",
+      "conversion": {
+        "script": "tools/scripts/export-opus-mt-tc-big-en-vi.py (hanphanr1/subfloat)",
+        "ctranslate2": "4.9.2",
+        "transformers": "4.57.6",
+        "torch": "2.15.0+cpu",
+        "sentencepiece": "0.2.3"
+      },
+      "archive": {
+        "assetName": "opus-mt-tc-big-en-vi-ct2-int8.tar.gz",
+        "downloadUrl": "https://github.com/hanphanr1/subfloat-models/releases/download/models-opus-mt-v2/opus-mt-tc-big-en-vi-ct2-int8.tar.gz",
+        "bytes": 217973288,
+        "sha256": "0ee7e48ed54b40e40d2c83d5dc7a6e85b897b9d453b5297d0c57cef7a05f348d"
+      },
+      "files": {
+        "config.json": {
+          "assetName": "opus-mt-tc-big-en-vi--config.json",
+          "downloadUrl": "https://github.com/hanphanr1/subfloat-models/releases/download/models-opus-mt-v2/opus-mt-tc-big-en-vi--config.json",
+          "bytes": 223,
+          "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af"
+        },
+        "model.bin": {
+          "assetName": "opus-mt-tc-big-en-vi--model.bin",
+          "downloadUrl": "https://github.com/hanphanr1/subfloat-models/releases/download/models-opus-mt-v2/opus-mt-tc-big-en-vi--model.bin",
+          "bytes": 241076707,
+          "sha256": "08aead1e2cb5ef7bf638d7cd652fa9d87555b69928acc16081ff484c61d8281d"
+        },
+        "shared_vocabulary.json": {
+          "assetName": "opus-mt-tc-big-en-vi--shared_vocabulary.json",
+          "downloadUrl": "https://github.com/hanphanr1/subfloat-models/releases/download/models-opus-mt-v2/opus-mt-tc-big-en-vi--shared_vocabulary.json",
+          "bytes": 1330901,
+          "sha256": "300956372650967f42f1d77fb4b8d5ebfd768735f583ae2e0c37407299a21862"
+        },
+        "source.spm": {
+          "assetName": "opus-mt-tc-big-en-vi--source.spm",
+          "downloadUrl": "https://github.com/hanphanr1/subfloat-models/releases/download/models-opus-mt-v2/opus-mt-tc-big-en-vi--source.spm",
+          "bytes": 803648,
+          "sha256": "42cc250d301ef587fcb7af9c7c5d4651ccb4f9a69deb0ebcc29f9e55e3bb8ca6"
+        },
+        "target.spm": {
+          "assetName": "opus-mt-tc-big-en-vi--target.spm",
+          "downloadUrl": "https://github.com/hanphanr1/subfloat-models/releases/download/models-opus-mt-v2/opus-mt-tc-big-en-vi--target.spm",
+          "bytes": 888156,
+          "sha256": "cb53816a56d71f4a8b3ccf5f3e6ada62b1107acae9c90b7b4c792108a9bc520e"
+        }
+      }
+    }
+  }
+}

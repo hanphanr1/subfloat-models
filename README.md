@@ -52,9 +52,34 @@ Model weights are distributed as GitHub Release assets under pinned release tags
 | `opus-mt-zh-en` | `source.spm` | `opus-mt-zh-en--source.spm` | 804,677 | `e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203` |
 | `opus-mt-zh-en` | `target.spm` | `opus-mt-zh-en--target.spm` | 806,530 | `6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855` |
 
+## Release `models-opus-mt-v2`
+
+- **Pack:** `opus-mt-tc-big-en-vi`, the higher-quality English→Vietnamese pack ("Offline Enhanced"). `opus-mt-en-vi` from `models-opus-mt-v1` stays the light pack.
+- **Upstream:** [`Helsinki-NLP/opus-mt-tc-bible-big-deu_eng_fra_por_spa-aav@aec1379639`](https://huggingface.co/Helsinki-NLP/opus-mt-tc-bible-big-deu_eng_fra_por_spa-aav/tree/aec137963e3ab577a43692b5f0ebbefa285898c3), a multilingual transformer-big model (FLORES-200 devtest eng→vie: 42.4 BLEU, chrF 0.598), downloaded from the upstream repository at the pinned commit.
+- **Converter:** `tools/scripts/export-opus-mt-tc-big-en-vi.py` in `hanphanr1/subfloat` (`ctranslate2==4.9.2`, `transformers==4.57.6`, `--quantization int8`); vocabulary **unpruned**; SentencePiece models copied unchanged. A second run from scratch reproduced every file byte for byte.
+- **Output language:** the pack serves several Austro-Asiatic target languages; SubFloat selects Vietnamese with the source prefix token `>>vie<<` (vocabulary id 1398), which needs the `subfloat_ct2` native library ABI 2 or later.
+- **Compatible SubFloat versions:** `v0.1.x` with native ABI 2. Older builds ignore this pack and keep using `opus-mt-en-vi`.
+- **Manifest:** [`MANIFEST-models-opus-mt-v2.json`](MANIFEST-models-opus-mt-v2.json) (also attached to the release as `MANIFEST.json`).
+
+### Pack archive
+
+| Pack | Licence | Archive | Size (bytes) | SHA-256 |
+|---|---|---|---:|---|
+| `opus-mt-tc-big-en-vi` | Apache-2.0 | `opus-mt-tc-big-en-vi-ct2-int8.tar.gz` | 217,973,288 | `0ee7e48ed54b40e40d2c83d5dc7a6e85b897b9d453b5297d0c57cef7a05f348d` |
+
+### Individual pack files
+
+| Pack | File | Release asset | Size (bytes) | SHA-256 |
+|---|---|---|---:|---|
+| `opus-mt-tc-big-en-vi` | `config.json` | `opus-mt-tc-big-en-vi--config.json` | 223 | `8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af` |
+| `opus-mt-tc-big-en-vi` | `model.bin` | `opus-mt-tc-big-en-vi--model.bin` | 241,076,707 | `08aead1e2cb5ef7bf638d7cd652fa9d87555b69928acc16081ff484c61d8281d` |
+| `opus-mt-tc-big-en-vi` | `shared_vocabulary.json` | `opus-mt-tc-big-en-vi--shared_vocabulary.json` | 1,330,901 | `300956372650967f42f1d77fb4b8d5ebfd768735f583ae2e0c37407299a21862` |
+| `opus-mt-tc-big-en-vi` | `source.spm` | `opus-mt-tc-big-en-vi--source.spm` | 803,648 | `42cc250d301ef587fcb7af9c7c5d4651ccb4f9a69deb0ebcc29f9e55e3bb8ca6` |
+| `opus-mt-tc-big-en-vi` | `target.spm` | `opus-mt-tc-big-en-vi--target.spm` | 888,156 | `cb53816a56d71f4a8b3ccf5f3e6ada62b1107acae9c90b7b4c792108a9bc520e` |
+
 ## Verification
 
-Every asset in `models-opus-mt-v1` is verified against `MANIFEST.json` by SHA-256. SubFloat verifies each downloaded file's exact byte size and full SHA-256 digest before atomically installing the pack directory.
+Every asset in `models-opus-mt-v1` and `models-opus-mt-v2` is verified against its release `MANIFEST.json` by SHA-256. SubFloat verifies each downloaded file's exact byte size and full SHA-256 digest before atomically installing the pack directory.
 
 ## Licensing and Attribution
 

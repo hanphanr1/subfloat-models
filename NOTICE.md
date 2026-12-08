@@ -23,7 +23,19 @@ The original translation models were created by the **Language Technology Resear
 - **Changes made:** The original PyTorch/Transformers model weights were converted to the [CTranslate2](https://github.com/OpenNMT/CTranslate2) (`v4.9.2`, MIT Licence) binary format and quantised to `int8` (`--quantization int8`). The SentencePiece tokeniser files (`source.spm`, `target.spm`) are redistributed unchanged. No fine-tuning or training-data modifications were performed.
 - **Academic reference:** Jörg Tiedemann and Santhosh Thottingal, *"OPUS-MT — Building open translation services for the World"*, Proceedings of the 22nd Annual Conference of the European Association for Machine Translation (EAMT 2020), pp. 479–480.
 
+## OPUS-MT tc-bible-big Translation Model (`models-opus-mt-v2`)
+
+| Pack | Upstream Model | Pinned Revision | Licence |
+|---|---|---|---|
+| `opus-mt-tc-big-en-vi` | <https://huggingface.co/Helsinki-NLP/opus-mt-tc-bible-big-deu_eng_fra_por_spa-aav> | `aec137963e3ab577a43692b5f0ebbefa285898c3` | [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) |
+
+- **Attribution:** `opus-mt-tc-bible-big-deu_eng_fra_por_spa-aav` was developed by the **Language Technology Research Group at the University of Helsinki** (OPUS-MT, released 2024-05-29) and is licensed under the [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html). Its training data comes from [OPUS](https://opus.nlpl.eu/) (Tatoeba Challenge v2023-09-26), back-translations and the JHU Bible corpus.
+- **Funding acknowledgement (from the upstream model card):** The work is supported by the [HPLT project](https://hplt-project.org/), funded by the European Union's Horizon Europe research and innovation programme under grant agreement No 101070350, with computational resources from [CSC -- IT Center for Science](https://www.csc.fi/), Finland, and the [EuroHPC supercomputer LUMI](https://www.lumi-supercomputer.eu/).
+- **Changes made:** The upstream PyTorch/Transformers weights were converted to the CTranslate2 (`v4.9.2`, MIT Licence) binary format and quantised to `int8`; the vocabulary was not pruned. The SentencePiece tokeniser files (`source.spm`, `target.spm`) are redistributed unchanged. No fine-tuning or training-data modifications were performed.
+- **Academic references:** Jörg Tiedemann, Mikko Aulamo, Daria Bakshandaeva, Michele Boggia, Stig-Arne Grönroos, Tommi Nieminen, Alessandro Raganato, Yves Scherrer, Raúl Vázquez and Sami Virpioja, *"Democratizing neural machine translation with OPUS-MT"*, Language Resources and Evaluation 58, 713–755 (2023), doi:10.1007/s10579-023-09704-w; Jörg Tiedemann and Santhosh Thottingal, *"OPUS-MT — Building open translation services for the World"*, EAMT 2020; Jörg Tiedemann, *"The Tatoeba Translation Challenge — Realistic Data Sets for Low Resource and Multilingual MT"*, WMT 2020.
+
 ## Conversion Toolchain
 
 - **CTranslate2** (`v4.9.2`) — MIT Licence, Copyright (c) 2018– SYSTRAN; Copyright (c) 2019– The OpenNMT Authors.
 - **SentencePiece** — Apache-2.0 Licence, Copyright Google LLC.
+- **Transformers** (`v4.57.6`, conversion of `models-opus-mt-v2` only) — Apache-2.0 Licence, Copyright The Hugging Face Team.
